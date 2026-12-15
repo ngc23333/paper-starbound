@@ -1,0 +1,17 @@
+{
+  "name": "paper-starbound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-assets Three.js 2.5D paper-collage platform adventure with eight chapters.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node game/server.mjs",
+    "test": "node --test game/physics.test.mjs game/campaign.test.mjs game/mechanics.test.mjs tests/music-engine.test.mjs",
+    "check": "node tools/check-release.mjs",
+    "build": "node tools/build-site.mjs"
+  }
+}

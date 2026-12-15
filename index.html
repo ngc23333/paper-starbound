@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta name="theme-color" content="#071924"><title>纸间星旅 · Paper Starbound</title>
+<link rel="stylesheet" href="game/style.css">
+</head><body>
+<main id="game" class="menu" aria-label="纸间星旅 · 单人横版动作冒险">
+<canvas id="stage" aria-label="Three.js 横版游戏场景"></canvas><div class="vignette" aria-hidden="true"></div>
+<header class="topbar">
+<div class="brand"><span class="brand-mark">✦</span><div>纸间星旅<small>PAPER STARBOUND</small></div></div>
+<div class="mission"><span id="chapter-label">01 / 星空 · 启航码头</span><strong id="mission-text">收集 9 枚星火，点亮归航星门</strong></div>
+<nav aria-label="游戏设置"><button id="atlas">星图</button><button id="music-settings" aria-label="音乐与音效设置">音乐</button><button id="sound" aria-label="关闭声音">声音：开</button><button id="help">操作</button><button id="pause" aria-label="暂停游戏">Ⅱ</button></nav>
+</header>
+<aside class="hud" aria-label="玩家状态"><div><span class="hud-label">生命</span><strong id="health">♥ ♥ ♥</strong></div><div><span class="hud-label" id="collectible-label">五芒星</span><strong><span class="spark" id="collectible-symbol">★</span> <span id="stars">00</span><em>/ 12</em></strong></div><div class="dash-hud"><span class="hud-label" id="dash-label">冲刺就绪</span><div class="dash-track"><i id="dash-fill"></i></div></div></aside>
+<aside id="journey"><button id="journey-map" aria-label="打开北斗星图"><svg id="mini-dipper" viewBox="0 0 500 185" aria-hidden="true"></svg><span id="dipper-count">北斗 · 0 / 7</span></button><div id="clue-status" aria-label="独特线索收集进度"></div></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="demo-label" hidden>实时试玩演出 <span>· 使用同一套移动与碰撞规则</span><button id="takeover">接管角色</button></div>
+<section id="overlay" class="overlay"><div class="intro">
+<div class="eyebrow">A LITTLE LIGHT IN THE COSMOS</div><h1>纸间<span>星旅</span></h1>
+<p class="intro-copy">穿过七种天光，寻回北斗的七颗星。<br>而雨、雾与雪之间，还藏着一场紫色的梦。</p>
+<div class="actions"><button class="primary" id="start">开始冒险 <span>ENTER</span></button><button class="secondary" id="demo">观看试玩</button><button class="text-button" id="intro-atlas">旅途星图</button></div>
+<div class="intro-keys"><kbd>A</kbd><kbd>D</kbd> 移动 <b>·</b> <kbd>W</kbd> 跳跃 <b>·</b> <kbd>S</kbd> 冲刺</div>
+<p class="intro-note">可二段跳 · J 纸刃攻击 · E 查看独特物件</p><div class="engine-tag">SEVEN SKIES <i></i> ONE HIDDEN DREAM</div>
+</div></section>
+<section id="dialog" class="dialog" hidden role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-card"><div class="eyebrow" id="dialog-kicker">PAUSED</div><h2 id="dialog-title">暂歇片刻</h2><div id="dialog-copy"></div><div class="actions"><button id="resume" class="primary">继续冒险</button><button id="restart" class="secondary">重试本关</button></div><div class="dialog-links"><button class="text-button" id="dialog-atlas">旅途星图</button><button class="text-button" id="dialog-help">操作说明</button></div></div></section>
+<section id="atlas-panel" hidden role="dialog" aria-modal="true" aria-labelledby="atlas-title"><div class="atlas-card"><div class="atlas-heading"><div><div class="eyebrow">THE CONSTELLATION OF A JOURNEY</div><h2 id="atlas-title">旅途星图</h2></div><button id="close-atlas" aria-label="关闭星图">关闭</button></div><div id="atlas-constellation"></div><div id="level-list"></div><div id="clue-journal"></div><p id="save-note"></p><button id="new-journey" class="text-button">开启新旅程</button></div></section>
+<div id="chapter-intro" aria-live="polite"><small id="chapter-number"></small><strong id="chapter-name"></strong><span id="chapter-description"></span></div>
+<div id="dream-transition" hidden aria-live="polite"><div><small>三个声音，终于在此刻重合。</small><strong>脚下，忽然没有了路。</strong></div></div>
+<section id="npc-dialogue" hidden role="dialog" aria-modal="true" aria-labelledby="npc-name"><div class="conversation">
+<div class="npc-portrait"><img id="npc-portrait" alt=""><span id="npc-star"></span></div>
+<div class="conversation-body"><div class="conversation-heading"><div><small id="npc-title"></small><h2 id="npc-name"></h2></div><button id="leave-npc">结束交谈</button></div>
+<div id="conversation-log" aria-live="polite"></div><p class="choose-label">你想问什么？<span>点击选项 / 数字 1–4 · E 下一问 · Esc 返回</span></p><div id="npc-questions"></div><div id="npc-source"></div></div>
+</div></section>
+<button id="now-playing" aria-label="查看当前音乐与音量设置"><span>♫</span><span id="music-track-label">点击开始，聆听本关音乐</span></button>
+<section id="audio-panel" hidden role="dialog" aria-modal="true" aria-labelledby="audio-title"><div class="audio-card"><div class="audio-heading"><div><small>THE SOUND OF YOUR JOURNEY</small><h2 id="audio-title">音乐与音效</h2></div><button id="close-audio">关闭</button></div>
+<div class="audio-now"><span id="audio-chapter">星空</span><strong id="audio-track">Adrift Among Infinite Stars</strong><small>Scott Buckley · CC BY 4.0</small><p id="audio-status" role="status">开始冒险后播放</p><button id="audio-retry" hidden>重试播放</button></div>
+<label class="audio-toggle"><span>背景音乐</span><input id="music-enabled" type="checkbox" checked></label>
+<label class="audio-slider" for="music-volume"><span>音乐音量</span><output id="music-volume-value">30%</output><input id="music-volume" type="range" min="0" max="100" value="30"></label>
+<label class="audio-slider" for="sfx-volume"><span>音效音量</span><output id="sfx-volume-value">100%</output><input id="sfx-volume" type="range" min="0" max="100" value="100"></label>
+<p class="audio-hint">切关时音乐渐变交接；交谈时自动降低音乐音量。音量设置会保存在本浏览器。</p>
+<details id="music-credits"><summary>音乐鸣谢与来源</summary><p>Music by Scott Buckley — released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p><ol id="music-credit-list"></ol><p>使用官方完整混音，播放时循环、调整音量并进行淡入淡出。<a href="assets/music/CREDITS.txt" target="_blank" rel="noopener">完整署名文件</a></p></details>
+</div></section>
+<div class="bottom"><div class="route"><span id="zone">启航码头</span><div><i id="progress"></i></div><span id="checkpoint">初始检查点</span></div><div class="control-hint"><kbd>A</kbd><kbd>D</kbd> 移动　<kbd>W</kbd> / 空格 跳跃　<kbd>S</kbd> / Shift 冲刺　<kbd>J</kbd> 攻击　<kbd>E</kbd> 查看　<kbd>Esc</kbd> 暂停</div></div>
+<div class="touch" aria-label="触屏操作"><div><button data-key="KeyA" aria-label="向左移动">◀</button><button data-key="KeyD" aria-label="向右移动">▶</button></div><div><button data-key="KeyE">查看</button><button data-key="KeyJ">攻击</button><button data-key="KeyS">冲刺</button><button data-key="KeyW">跳跃</button></div></div>
+<div id="loading" role="status">正在展开纸间宇宙…</div>
+</main>
+<script type="module">
+if(location.protocol==='file:')document.querySelector('#loading').innerHTML='请使用本地服务器启动<br><small>双击同文件夹中的「启动游戏.cmd」，再打开窗口提示的网址。<br>Three.js 模块和纹理不能通过直接双击 HTML 可靠加载。</small>';
+else import('./game/main.mjs').catch(e=>{console.error(e);document.querySelector('#loading').innerHTML='场景启动失败<br><small>请使用支持 WebGL 2 的新版 Edge / Chrome，并开启硬件加速。<br>'+String(e.message).replace(/[<>&]/g,'')+'</small>';});
+</script></body></html>
