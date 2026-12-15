@@ -1,0 +1,197 @@
+{
+  "mount_path": "/paper-starbound/",
+  "served_content": "isolated release dist only",
+  "browser": "Microsoft Edge headless with SwiftShader",
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "chapters": [
+    {
+      "level": 0,
+      "track": "Adrift Among Infinite Stars",
+      "file": "assets/music/space-adrift.mp3",
+      "duration": 405.202,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 3,
+        "rain": 0,
+        "moving": 0,
+        "ice": 0
+      }
+    },
+    {
+      "level": 1,
+      "track": "Amberlight",
+      "file": "assets/music/dawn-amberlight.mp3",
+      "duration": 282.906,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 2,
+        "rain": 0,
+        "moving": 0,
+        "ice": 0
+      }
+    },
+    {
+      "level": 2,
+      "track": "Born Of The Sky",
+      "file": "assets/music/clear-born-of-the-sky.mp3",
+      "duration": 187.5,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 2,
+        "rain": 0,
+        "moving": 0,
+        "ice": 0
+      }
+    },
+    {
+      "level": 3,
+      "track": "In This Moment",
+      "file": "assets/music/rain-in-this-moment.mp3",
+      "duration": 199.51,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 0,
+        "rain": 5,
+        "moving": 0,
+        "ice": 0
+      }
+    },
+    {
+      "level": 4,
+      "track": "In Search Of Solitude",
+      "file": "assets/music/mist-in-search-of-solitude.mp3",
+      "duration": 445.229,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 0,
+        "rain": 0,
+        "moving": 3,
+        "ice": 0
+      }
+    },
+    {
+      "level": 5,
+      "track": "With These Hands",
+      "file": "assets/music/sunset-with-these-hands.mp3",
+      "duration": 305.698,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 3,
+        "rain": 0,
+        "moving": 0,
+        "ice": 0
+      }
+    },
+    {
+      "level": 6,
+      "track": "Computations in a Snowstorm",
+      "file": "assets/music/snow-computations.mp3",
+      "duration": 361.625,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 2,
+        "rain": 0,
+        "moving": 0,
+        "ice": 5
+      }
+    },
+    {
+      "level": 7,
+      "track": "Reverie",
+      "file": "assets/music/dream-reverie.mp3",
+      "duration": 223.673,
+      "advancing": true,
+      "range_bytes": 512,
+      "npc_loaded": true,
+      "mechanics": {
+        "enemies": 1,
+        "rain": 0,
+        "moving": 0,
+        "ice": 0
+      }
+    }
+  ],
+  "checks": [
+    "Click Start unlocks real local MP3 playback; no audio autoplay bypass used.",
+    "All eight chapters, hero, NPC textures and local MP3 tracks load from the project subpath without fallback.",
+    "Rain has five hazard columns and no monsters; mist has three ferries; snow has five ice platforms; dream is enterable.",
+    "NPC question/answer and eight-chapter atlas work under the project prefix.",
+    "No external runtime requests, failed resources or JavaScript/console errors."
+  ],
+  "errors": [],
+  "failed_responses": [],
+  "external_requests": [],
+  "outside_prefix_requests": [],
+  "screenshots": [
+    "01-title.png",
+    "02-space.png",
+    "03-rain.png",
+    "04-dream.png",
+    "05-npc-dialogue.png",
+    "06-music-settings.png"
+  ],
+  "method": "Actual browser run under a project prefix, independent test progress, no autoplay-policy override.",
+  "passed": true,
+  "served_resources": [
+    "PNG/Default/enemy_C.png",
+    "PNG/Default/satellite_B.png",
+    "PNG/Default/satellite_C.png",
+    "PNG/Default/ship_E.png",
+    "PNG/Default/ship_H.png",
+    "PNG/Default/station_B.png",
+    "PNG/Default/station_C.png",
+    "assets/favicon.svg",
+    "assets/music/clear-born-of-the-sky.mp3",
+    "assets/music/dawn-amberlight.mp3",
+    "assets/music/dream-reverie.mp3",
+    "assets/music/mist-in-search-of-solitude.mp3",
+    "assets/music/rain-in-this-moment.mp3",
+    "assets/music/snow-computations.mp3",
+    "assets/music/space-adrift.mp3",
+    "assets/music/sunset-with-these-hands.mp3",
+    "assets/npc/npc-0.png",
+    "assets/npc/npc-1.png",
+    "assets/npc/npc-2.png",
+    "assets/npc/npc-3.png",
+    "assets/npc/npc-4.png",
+    "assets/npc/npc-5.png",
+    "assets/npc/npc-6.png",
+    "assets/npc/npc-7.png",
+    "assets/paper-hero.png",
+    "game/assets3d.mjs",
+    "game/campaign.mjs",
+    "game/hero.mjs",
+    "game/layouts.mjs",
+    "game/levels.mjs",
+    "game/main.mjs",
+    "game/music-tracks.mjs",
+    "game/music.mjs",
+    "game/npc-dialogue.mjs",
+    "game/npc3d.mjs",
+    "game/physics.mjs",
+    "game/scene.mjs",
+    "game/sound.mjs",
+    "game/style.css",
+    "index.html",
+    "vendor/three.core.js",
+    "vendor/three.module.js"
+  ],
+  "http_request_count": 55
+}
